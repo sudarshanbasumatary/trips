@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <title>Bengaluru – Ooty – Bandipur Road Trip Itinerary (Dec 23–26, 2026)</title>
   <style>
     :root {
@@ -1786,7 +1787,7 @@
       {
         title: "1. Nilgiri Mountain Railway (Ooty ↔ Coonoor)",
         items: [
-          { id: "nmr_irctc", html: 'Check <a href="https://www.irctc.co.in" target="_blank" rel="noopener">IRCTC</a> (<code>UAM</code> ↔ <code>ONR</code>) for cancellations or <strong>Tatkal</strong> (opens Dec 23 at 10:00 AM / 11:00 AM).' },
+          { id: "nmr_irctc", html: 'Check <a href="https://www.irctc.co.in" target="_blank" rel="noopener noreferrer">IRCTC</a> (<code>UAM</code> ↔ <code>ONR</code>) for cancellations or <strong>Tatkal</strong> (opens Dec 23 at 10:00 AM / 11:00 AM).' },
           { id: "nmr_counter", html: "<strong>Unreserved Counter Plan:</strong> Reach Ooty (UAM) by <strong>7:45–8:00 AM</strong> on Dec 24 (~1 hr before 9:15 AM train)." },
           { id: "nmr_return_tkt", html: "<strong>Return Counter Ticket:</strong> Buy at Coonoor station ~1 hr before the 12:35 PM (or 4:00 PM) return train if unreserved." },
           { id: "nmr_comfort", html: "<strong>Onboard Prep:</strong> Heritage coaches have <strong>no toilets &amp; no pantry</strong>—use station restrooms and pack water &amp; snacks." }
@@ -1826,12 +1827,13 @@
       const hash = (window.location.hash || "").replace(/^#/, "");
       if (!hash) return null;
       const params = new URLSearchParams(hash);
+      const hasOption = (day, val) => Boolean(val) && Object.prototype.hasOwnProperty.call(ITINERARY[day].options, val);
       const override = {};
-      if (params.has("d1") && ITINERARY.day1.options[params.get("d1")]) override.day1 = params.get("d1");
-      if (params.has("g")) override.day1Gudalur = params.get("g") === "1";
-      if (params.has("d2") && ITINERARY.day2.options[params.get("d2")]) override.day2 = params.get("d2");
-      if (params.has("d3") && ITINERARY.day3.options[params.get("d3")]) override.day3 = params.get("d3");
-      if (params.has("d4") && ITINERARY.day4.options[params.get("d4")]) override.day4 = params.get("d4");
+      if (params.has("d1") && hasOption("day1", params.get("d1"))) override.day1 = params.get("d1");
+      if (params.has("g") && (params.get("g") === "0" || params.get("g") === "1")) override.day1Gudalur = params.get("g") === "1";
+      if (params.has("d2") && hasOption("day2", params.get("d2"))) override.day2 = params.get("d2");
+      if (params.has("d3") && hasOption("day3", params.get("d3"))) override.day3 = params.get("d3");
+      if (params.has("d4") && hasOption("day4", params.get("d4"))) override.day4 = params.get("d4");
       return Object.keys(override).length ? override : null;
     }
 

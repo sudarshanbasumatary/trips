@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Road Trip Itineraries Archive</title>
+  <style>
+    :root {
+      --forest-900: #132a1e;
+      --forest-800: #1c3d2c;
+      --forest-700: #27533d;
+      --forest-100: #e8f1ec;
+      --amber-600: #bd7820;
+      --amber-500: #d99334;
+      --amber-100: #fcf2e3;
+      --slate-900: #161d19;
+      --slate-700: #3b4640;
+      --slate-500: #637069;
+      --slate-200: #e3e9e5;
+      --bg: #f3f5f2;
+      --card: #ffffff;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(19, 42, 30, 0.06), 0 1px 2px rgba(19, 42, 30, 0.04);
+      --shadow-md: 0 10px 28px rgba(19, 42, 30, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--forest-900) 0%, var(--forest-800) 58%, #23493a 100%);
+      color: #fff;
+      padding: 40px 20px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(217, 147, 52, 0.22), transparent 45%),
+                  radial-gradient(circle at 12% 90%, rgba(92, 168, 128, 0.18), transparent 50%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3c882;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    main {
+      flex: 1;
+      padding: 32px 20px 48px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      margin-bottom: 14px;
+    }
+
+    .trip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .trip-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .trip-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--forest-700);
+    }
+
+    .trip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-date {
+      background: var(--forest-100);
+      color: var(--forest-800);
+    }
+
+    .badge-tag {
+      background: var(--amber-100);
+      color: var(--amber-600);
+    }
+
+    .trip-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      color: var(--forest-900);
+      margin-bottom: 8px;
+    }
+
+    .trip-card p {
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .trip-cta {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-200);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Offline-Ready Travel Archive</div>
+      <h1>Road Trip Itineraries</h1>
+      <p>Self-contained, offline-first interactive itineraries with alternate plans, checklists, and shareable plan links.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="section-label">Trips</div>
+      <div class="trip-grid">
+        <a class="trip-card" href="./ooty-trip/">
+          <div class="trip-meta">
+            <span class="badge badge-date">Dec 23 – Dec 26, 2026</span>
+            <span class="badge badge-tag">4 Days / 3 Nights</span>
+          </div>
+          <h2>Bengaluru – Ooty – Bandipur Road Trip</h2>
+          <p>Self-drive Nilgiris itinerary featuring Kalhatty Ghat climb, Nilgiri Mountain Railway Toy Train, Thummanatty plantation stay, and Bandipur Bus Safari.</p>
+          <span class="trip-cta">Open Interactive Itinerary &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Unlisted static archive &bull; Works fully offline once loaded.
+  </footer>
+</body>
+</html>
